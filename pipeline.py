@@ -182,6 +182,7 @@ def has_writes(actions: Any) -> bool:
         writable(actions).sources
         or getattr(actions, "existing_targets", ())
         or retracted_ids(actions)
+        or _position(actions) is not None
     )
 
 

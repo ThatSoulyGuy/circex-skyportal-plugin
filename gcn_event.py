@@ -364,7 +364,7 @@ async def write_event_bindings(
             await _add_aliases(session, match.dateobs, fresh)
 
     obj_ids = [i for i in (obj_id, *candidate_ids) if i is not None]
-    if obj_ids and writes.get("confirm_in_gcn", True):
+    if writes.get("confirm_in_gcn", True):
         # sources_in_gcn confirms a source against a localization, so an event
         # with no skymap yet cannot take the association. Circular-only events
         # have none, so synthesize a cone from the reported position first.
